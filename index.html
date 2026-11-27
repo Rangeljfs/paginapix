@@ -1,37 +1,50 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagamento - Academia Itapemense de Letras</title>
+    <title>Pagamento via Pix | Lançamento de Obras · Academia Itapemense de Letras</title>
+    <meta name="description" content="Pague com Pix o lançamento de obras da Academia Itapemense de Letras. Escaneie o QR Code ou copie a chave.">
+    <meta name="theme-color" content="#1a2a44">
+    <meta property="og:title" content="Lançamento de Obras · Academia Itapemense de Letras">
+    <meta property="og:description" content="Pagamento via Pix. Escaneie o QR Code ou copie a chave.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --ouro-escuro: #8a6d3b;
             --ouro-claro: #f1d38e;
             --azul-escuro: #1a2a44;
+            --azul-hover: #2c4263;
             --creme: #fffdf9;
+            --verde: #1e7e34;
         }
+
+        *, *::before, *::after { box-sizing: border-box; }
 
         body {
             margin: 0;
-            padding: 0;
-            /* Fundo Dourado Elegante */
+            padding: 20px;
             background: linear-gradient(135deg, #c5a059 0%, #f1d38e 50%, #c5a059 100%);
+            background-attachment: fixed;
             font-family: 'Poppins', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            min-height: 100dvh;
+            color: #444;
         }
 
         .container {
             background-color: var(--creme);
             max-width: 420px;
             width: 100%;
-            padding: 45px 35px;
+            padding: 40px 32px 32px;
             border-radius: 20px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             text-align: center;
@@ -39,11 +52,10 @@
             border: 2px solid var(--ouro-escuro);
         }
 
-        /* Detalhe nas bordas internas */
         .container::after {
             content: "";
             position: absolute;
-            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            inset: 10px;
             border: 1px solid rgba(138, 109, 59, 0.3);
             pointer-events: none;
             border-radius: 15px;
@@ -52,17 +64,26 @@
         .logo {
             font-family: 'Cinzel', serif;
             color: var(--azul-escuro);
-            font-size: 1.1rem;
-            margin-bottom: 8px;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
             font-weight: 700;
             letter-spacing: 1px;
+        }
+
+        .sub-logo {
+            font-family: 'Cinzel', serif;
+            color: var(--ouro-escuro);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
             color: var(--azul-escuro);
             font-size: 1.7rem;
-            margin-bottom: 20px;
+            margin: 0 0 18px;
             line-height: 1.2;
         }
 
@@ -70,122 +91,253 @@
             height: 3px;
             width: 50px;
             background: linear-gradient(to right, var(--ouro-escuro), var(--ouro-claro), var(--ouro-escuro));
-            margin: 0 auto 25px;
+            margin: 0 auto 22px;
+            border-radius: 2px;
         }
 
         .instrucoes {
-            font-size: 1rem;
-            color: #444;
+            font-size: 0.95rem;
             line-height: 1.5;
-            margin-bottom: 30px;
+            margin: 0 0 24px;
         }
 
         .pix-box {
             background: #fff;
-            padding: 20px;
+            padding: 22px 20px;
             border-radius: 12px;
             border: 1px solid var(--ouro-claro);
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
-            margin-bottom: 10px;
+        }
+
+        .qr {
+            width: 200px;
+            max-width: 100%;
+            margin: 0 auto 6px;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+        .qr svg { display: block; width: 100%; height: auto; }
+
+        .qr-legenda {
+            font-size: 0.78rem;
+            color: #777;
+            margin: 0 0 18px;
         }
 
         .label-pix {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--ouro-escuro);
             text-transform: uppercase;
             font-weight: 600;
             letter-spacing: 1px;
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .pix-key {
             font-weight: 700;
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--azul-escuro);
             display: block;
-            margin-bottom: 15px;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+            user-select: all;
+            -webkit-user-select: all;
         }
 
-        .btn-copiar {
-            background-color: var(--azul-escuro);
-            color: white;
-            border: none;
+        .favorecido {
+            font-size: 0.85rem;
+            margin: 6px 0 18px;
+            line-height: 1.4;
+        }
+        .favorecido strong { color: var(--azul-escuro); }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
             padding: 14px 20px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s ease;
-            width: 100%;
             font-family: 'Poppins', sans-serif;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.5px;
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .btn-copiar:hover {
-            background-color: #2c4263;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(26, 42, 68, 0.3);
+        .btn-primario {
+            background-color: var(--azul-escuro);
+            color: #fff;
+            border: 2px solid var(--azul-escuro);
+        }
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--azul-escuro);
+            border: 2px solid var(--azul-escuro);
+            margin-top: 10px;
         }
 
-        #status {
-            display: none;
-            color: #28a745;
+        @media (hover: hover) {
+            .btn-primario:hover { background-color: var(--azul-hover); border-color: var(--azul-hover); }
+            .btn-secundario:hover { background-color: rgba(26, 42, 68, 0.06); }
+            .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(26, 42, 68, 0.2); }
+        }
+        .btn:active { transform: translateY(0); }
+        .btn:focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 2px; }
+
+        .btn.copiado {
+            background-color: var(--verde);
+            border-color: var(--verde);
+            color: #fff;
+        }
+
+        .status {
+            min-height: 1.3em;
+            color: var(--verde);
             font-size: 0.85rem;
             margin-top: 12px;
             font-weight: 600;
         }
 
-        .footer {
-            margin-top: 35px;
+        .passos {
+            text-align: left;
             font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 22px 0 0;
+            padding-left: 22px;
+        }
+        .passos li { margin-bottom: 4px; }
+        .passos li::marker { color: var(--ouro-escuro); font-weight: 700; }
+
+        .footer {
+            margin-top: 26px;
+            font-size: 0.9rem;
             color: var(--ouro-escuro);
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-weight: bold;
+            font-weight: 700;
+        }
+
+        @media (max-width: 380px) {
+            body { padding: 12px; }
+            .container { padding: 32px 20px 26px; }
+            h1 { font-size: 1.5rem; }
+            .pix-key { font-size: 1.2rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn { transition: none; }
+            .btn:hover { transform: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="logo">Cássia Cristina da Silva - AIL</div>
-        <div class="divider"></div>
-        
+    <main class="container">
+        <div class="logo">Cássia Cristina da Silva</div>
+        <div class="sub-logo">Academia Itapemense de Letras</div>
+        <div class="divider" aria-hidden="true"></div>
+
         <h1>Lançamento de Obras</h1>
-        
+
         <p class="instrucoes">
-            Utilize a chave PIX abaixo para realizar o pagamento. Prestigie nossos autores!
+            Pague com Pix: escaneie o QR Code ou copie o código e cole no app do seu banco.
         </p>
 
-        <div class="pix-box">
-            <span class="label-pix">Chave PIX</span>
-            <span class="pix-key" id="pixKey">01079319743</span>
-            <button class="btn-copiar" onclick="copiarPix()">Copiar Chave PIX</button>
-            <div id="status">✓ Chave copiada!</div>
-        </div>
+        <section class="pix-box" aria-label="Dados para pagamento via Pix">
+            <div class="qr" role="img" aria-label="QR Code Pix para pagamento"><svg viewBox="0 0 49 49" class="segno"><path class="qrline" stroke="#1a2a44" d="M2 2.5h7m2 0h1m4 0h1m4 0h5m2 0h1m1 0h1m1 0h4m2 0h1m1 0h7m-45 1h1m5 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h3m1 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h3m1 0h5m2 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m8 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h2m3 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m4 0h2m-37 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h1m2 0h5m2 0h3m-44 1h2m2 0h2m2 0h1m2 0h1m1 0h5m4 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-44 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h3m3 0h1m1 0h1m1 0h3m3 0h6m1 0h2m-43 1h5m5 0h1m1 0h1m3 0h1m1 0h1m4 0h1m4 0h5m1 0h1m1 0h2m1 0h1m2 0h1m-42 1h3m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h6m2 0h2m1 0h1m5 0h1m2 0h2m-45 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h3m-45 1h2m1 0h1m2 0h4m3 0h1m2 0h1m4 0h1m1 0h5m1 0h1m1 0h1m2 0h7m-41 1h4m3 0h2m1 0h1m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m-43 1h2m1 0h5m1 0h2m2 0h1m1 0h1m2 0h2m2 0h3m1 0h1m7 0h2m2 0h2m1 0h3m-41 1h1m1 0h1m3 0h2m4 0h3m2 0h4m1 0h1m3 0h3m1 0h1m2 0h1m2 0h1m2 0h1m-43 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h2m1 0h1m-43 1h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h8m1 0h2m1 0h1m1 0h1m-45 1h2m1 0h8m1 0h1m2 0h4m1 0h5m1 0h2m2 0h1m5 0h6m-42 1h2m2 0h1m3 0h4m1 0h1m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h2m-42 1h1m1 0h1m1 0h1m1 0h2m2 0h1m3 0h5m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-43 1h1m1 0h3m3 0h1m1 0h3m3 0h3m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m-42 1h7m4 0h3m1 0h2m1 0h6m2 0h2m1 0h2m2 0h6m2 0h2m-43 1h1m2 0h1m1 0h5m4 0h1m1 0h5m1 0h2m1 0h5m4 0h1m5 0h3m-41 1h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h3m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m2 0h1m-42 1h1m1 0h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h8m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-43 1h2m3 0h2m2 0h1m3 0h2m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m5 0h2m2 0h1m-43 1h1m1 0h2m1 0h1m3 0h7m1 0h1m1 0h2m1 0h1m5 0h3m2 0h3m4 0h3m-43 1h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h3m1 0h2m4 0h2m2 0h2m2 0h1m1 0h3m1 0h1m1 0h2m-44 1h1m3 0h1m3 0h1m1 0h4m1 0h1m3 0h1m3 0h1m2 0h1m2 0h3m2 0h4m3 0h2m-40 1h1m1 0h3m2 0h1m2 0h1m1 0h2m7 0h1m8 0h1m3 0h2m1 0h1m-42 1h2m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m5 0h4m1 0h2m2 0h1m1 0h9m1 0h2m-40 1h1m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h1m1 0h2m5 0h1m6 0h1m1 0h1m-42 1h4m3 0h1m3 0h1m1 0h1m2 0h3m3 0h2m1 0h7m2 0h5m2 0h1m-43 1h1m2 0h2m1 0h3m1 0h4m2 0h2m1 0h7m1 0h6m1 0h7m2 0h2m-37 1h1m2 0h3m1 0h1m2 0h3m3 0h1m5 0h1m1 0h1m3 0h1m3 0h1m1 0h3m-45 1h7m5 0h1m3 0h5m1 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-43 1h1m5 0h1m2 0h5m4 0h1m1 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h2m1 0h3m2 0h2m1 0h5m1 0h1m2 0h3m1 0h1m2 0h6m-42 1h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m3 0h1m2 0h2m2 0h4m3 0h3m1 0h2m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m4 0h2m4 0h5m1 0h1m1 0h1m-45 1h1m5 0h1m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h7m1 0h3m1 0h1m2 0h1m-43 1h7m1 0h1m2 0h1m4 0h4m1 0h1m2 0h4m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1"/></svg></div>
+            <p class="qr-legenda">Aponte a câmera do app do banco</p>
 
-        <div class="footer">
-            "Prestigie a literatura de Itapema"
-        </div>
-    </div>
+            <span class="label-pix">Chave Pix (CPF)</span>
+            <span class="pix-key" id="pixKey">010.793.197-43</span>
+            <p class="favorecido">Favorecida: <strong>Cássia Cristina da Silva</strong></p>
+
+            <button type="button" class="btn btn-primario" data-copiar="codigo" data-rotulo="Copiar Pix Copia e Cola">Copiar Pix Copia e Cola</button>
+            <button type="button" class="btn btn-secundario" data-copiar="chave" data-rotulo="Copiar só a chave">Copiar só a chave</button>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+        </section>
+
+        <ol class="passos">
+            <li>Abra o app do seu banco e entre na área <strong>Pix</strong>.</li>
+            <li>Escolha <strong>Pix Copia e Cola</strong> (ou pagar com chave) e cole.</li>
+            <li>Informe o valor, confira o nome da favorecida e confirme.</li>
+        </ol>
+
+        <div class="footer">"Prestigie a literatura de Itapema"</div>
+    </main>
 
     <script>
-        function copiarPix() {
-            const pixValue = document.getElementById('pixKey').innerText;
-            
-            navigator.clipboard.writeText(pixValue).then(() => {
-                const status = document.getElementById('status');
-                status.style.display = 'block';
-                
-                setTimeout(() => {
-                    status.style.display = 'none';
-                }, 3000);
-            }).catch(err => {
-                console.error('Erro ao copiar: ', err);
+        // Chave CPF só com dígitos (é o que o banco aceita ao colar)
+        const CHAVE = '01079319743';
+        // Pix Copia e Cola (BR Code estático, sem valor: o pagador digita o valor)
+        const CODIGO = '00020126330014br.gov.bcb.pix0111010793197435204000053039865802BR5924CASSIA CRISTINA DA SILVA6007ITAPEMA62070503***6304E725';
+
+        function copiarTexto(texto) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(texto).catch(() => copiarFallback(texto));
+            }
+            return copiarFallback(texto);
+        }
+
+        // Fallback para navegadores internos (Instagram, WhatsApp, Facebook) e iOS antigo
+        function copiarFallback(texto) {
+            return new Promise((resolve, reject) => {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-1000px';
+                ta.style.fontSize = '16px'; // evita zoom no iOS
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, texto.length);
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                document.body.removeChild(ta);
+                ok ? resolve() : reject(new Error('copy falhou'));
             });
         }
+
+        const status = document.getElementById('status');
+        let timer;
+
+        document.querySelectorAll('[data-copiar]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tipo = btn.dataset.copiar;
+                const texto = tipo === 'codigo' ? CODIGO : CHAVE;
+
+                copiarTexto(texto).then(() => {
+                    status.style.color = '';
+                    document.querySelectorAll('[data-copiar]').forEach(b => {
+                        b.classList.remove('copiado');
+                        b.textContent = b.dataset.rotulo;
+                    });
+                    btn.classList.add('copiado');
+                    btn.textContent = '✓ Copiado!';
+                    status.textContent = tipo === 'codigo'
+                        ? 'Código copiado. Cole em "Pix Copia e Cola" no app do banco.'
+                        : 'Chave copiada. Cole em "Pagar com chave" no app do banco.';
+                    if (navigator.vibrate) navigator.vibrate(40);
+
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        btn.classList.remove('copiado');
+                        btn.textContent = btn.dataset.rotulo;
+                        status.textContent = '';
+                    }, 4000);
+                }).catch(() => {
+                    status.style.color = '#b02a37';
+                    status.textContent = 'Não foi possível copiar. Toque e segure a chave acima para copiar.';
+                });
+            });
+        });
     </script>
 
 </body>
