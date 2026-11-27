@@ -53,6 +53,7 @@
             padding: 46px 34px 34px;
             text-align: center;
             background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
                 radial-gradient(ellipse at top, #fffdf7 0%, var(--papel) 60%, #f3ecdb 100%);
             border-radius: 4px;
             box-shadow:
@@ -111,7 +112,11 @@
             line-height: 1.15;
             letter-spacing: 1px;
             margin: 4px 0 6px;
-            background: linear-gradient(100deg, #6f5323 0%, #b48a3c 30%, #d9b76c 50%, #b48a3c 70%, #6f5323 100%);
+            text-wrap: balance;
+            background: linear-gradient(100deg, #6f5323 0%, #a8803a 25%, #e9cd8a 45%, #a8803a 65%, #6f5323 100%);
+            background-size: 220% 100%;
+            background-position: 100% 0;
+            animation: dourar 2.4s ease-out 0.5s both;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -132,13 +137,13 @@
             gap: 10px;
             margin: 20px auto 22px;
             color: var(--ouro);
-            font-size: 1rem;
             line-height: 1;
         }
+        .ornamento svg { width: 46px; height: 14px; flex: none; }
         .ornamento::before, .ornamento::after {
             content: "";
             height: 1px;
-            width: 70px;
+            width: 56px;
             background: linear-gradient(to right, transparent, var(--ouro));
         }
         .ornamento::after { background: linear-gradient(to left, transparent, var(--ouro)); }
@@ -152,6 +157,25 @@
             box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgba(201,164,92,0.5), 0 10px 25px -10px rgba(26,42,68,0.35);
         }
         .qr-moldura svg { display: block; width: 100%; height: auto; }
+
+        .blocos { display: flex; flex-direction: column; }
+        .rotulo-qr { margin-bottom: 12px; }
+        .bloco-copiar { order: 2; }
+        .bloco-qr { order: 1; }
+
+        /* Celular: quem abre o link no próprio aparelho copia primeiro; o QR vira alternativa */
+        @media (pointer: coarse) and (max-width: 600px) {
+            .bloco-copiar { order: 1; }
+            .bloco-qr {
+                order: 2;
+                margin-top: 22px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(201,164,92,0.35);
+            }
+            .bloco-qr .qr-moldura { width: 150px; }
+            .bloco-qr .qr-legenda { margin-bottom: 0; }
+            .rotulo-qr::before { content: "ou "; }
+        }
 
         .qr-legenda {
             font-size: 0.72rem;
@@ -234,6 +258,7 @@
         }
         .btn.copiado::after { animation: none; }
 
+        .status:empty { margin: 0; min-height: 0; }
         .status {
             min-height: 1.3em;
             font-size: 0.78rem;
@@ -283,6 +308,10 @@
             from { opacity: 0; transform: translateY(18px); }
             to   { opacity: 1; transform: none; }
         }
+        @keyframes dourar {
+            from { background-position: 100% 0; }
+            to   { background-position: 50% 0; }
+        }
         @keyframes brilho {
             0%, 70% { left: -60%; }
             100%    { left: 130%; }
@@ -297,7 +326,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .cartao, .btn::after { animation: none; }
+            .cartao, .btn::after, h1 { animation: none; }
             .btn { transition: none; }
         }
     </style>
@@ -315,20 +344,26 @@
             <h1>Lançamento de Obras</h1>
             <p class="autora">Cássia Cristina da Silva</p>
 
-            <div class="ornamento" aria-hidden="true">❦</div>
+            <div class="ornamento" aria-hidden="true"><svg viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M23 2.5 L27.5 7 L23 11.5 L18.5 7 Z" fill="currentColor" fill-opacity=".25"/><path d="M18.5 7 C14 7 12 3 8 3.5 C5 4 4 6.5 6 8 C7.5 9 9.5 7.8 8.8 6.3"/><path d="M27.5 7 C32 7 34 3 38 3.5 C41 4 42 6.5 40 8 C38.5 9 36.5 7.8 37.2 6.3"/><circle cx="2" cy="7" r=".9" fill="currentColor" stroke="none"/><circle cx="44" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></div>
 
-            <div class="qr-moldura" role="img" aria-label="QR Code Pix para pagamento"><svg viewBox="0 0 49 49" class="segno"><path class="qrline" stroke="#1a2a44" d="M2 2.5h7m2 0h1m4 0h1m4 0h5m2 0h1m1 0h1m1 0h4m2 0h1m1 0h7m-45 1h1m5 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h3m1 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h3m1 0h5m2 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m8 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h2m3 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m4 0h2m-37 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h1m2 0h5m2 0h3m-44 1h2m2 0h2m2 0h1m2 0h1m1 0h5m4 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-44 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h3m3 0h1m1 0h1m1 0h3m3 0h6m1 0h2m-43 1h5m5 0h1m1 0h1m3 0h1m1 0h1m4 0h1m4 0h5m1 0h1m1 0h2m1 0h1m2 0h1m-42 1h3m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h6m2 0h2m1 0h1m5 0h1m2 0h2m-45 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h3m-45 1h2m1 0h1m2 0h4m3 0h1m2 0h1m4 0h1m1 0h5m1 0h1m1 0h1m2 0h7m-41 1h4m3 0h2m1 0h1m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m-43 1h2m1 0h5m1 0h2m2 0h1m1 0h1m2 0h2m2 0h3m1 0h1m7 0h2m2 0h2m1 0h3m-41 1h1m1 0h1m3 0h2m4 0h3m2 0h4m1 0h1m3 0h3m1 0h1m2 0h1m2 0h1m2 0h1m-43 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h2m1 0h1m-43 1h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h8m1 0h2m1 0h1m1 0h1m-45 1h2m1 0h8m1 0h1m2 0h4m1 0h5m1 0h2m2 0h1m5 0h6m-42 1h2m2 0h1m3 0h4m1 0h1m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h2m-42 1h1m1 0h1m1 0h1m1 0h2m2 0h1m3 0h5m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-43 1h1m1 0h3m3 0h1m1 0h3m3 0h3m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m-42 1h7m4 0h3m1 0h2m1 0h6m2 0h2m1 0h2m2 0h6m2 0h2m-43 1h1m2 0h1m1 0h5m4 0h1m1 0h5m1 0h2m1 0h5m4 0h1m5 0h3m-41 1h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h3m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m2 0h1m-42 1h1m1 0h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h8m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-43 1h2m3 0h2m2 0h1m3 0h2m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m5 0h2m2 0h1m-43 1h1m1 0h2m1 0h1m3 0h7m1 0h1m1 0h2m1 0h1m5 0h3m2 0h3m4 0h3m-43 1h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h3m1 0h2m4 0h2m2 0h2m2 0h1m1 0h3m1 0h1m1 0h2m-44 1h1m3 0h1m3 0h1m1 0h4m1 0h1m3 0h1m3 0h1m2 0h1m2 0h3m2 0h4m3 0h2m-40 1h1m1 0h3m2 0h1m2 0h1m1 0h2m7 0h1m8 0h1m3 0h2m1 0h1m-42 1h2m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m5 0h4m1 0h2m2 0h1m1 0h9m1 0h2m-40 1h1m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h1m1 0h2m5 0h1m6 0h1m1 0h1m-42 1h4m3 0h1m3 0h1m1 0h1m2 0h3m3 0h2m1 0h7m2 0h5m2 0h1m-43 1h1m2 0h2m1 0h3m1 0h4m2 0h2m1 0h7m1 0h6m1 0h7m2 0h2m-37 1h1m2 0h3m1 0h1m2 0h3m3 0h1m5 0h1m1 0h1m3 0h1m3 0h1m1 0h3m-45 1h7m5 0h1m3 0h5m1 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-43 1h1m5 0h1m2 0h5m4 0h1m1 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h2m1 0h3m2 0h2m1 0h5m1 0h1m2 0h3m1 0h1m2 0h6m-42 1h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m3 0h1m2 0h2m2 0h4m3 0h3m1 0h2m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m4 0h2m4 0h5m1 0h1m1 0h1m-45 1h1m5 0h1m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h7m1 0h3m1 0h1m2 0h1m-43 1h7m1 0h1m2 0h1m4 0h4m1 0h1m2 0h4m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1"/></svg></div>
-            <p class="qr-legenda">Aponte a câmera do app do seu banco</p>
+            <div class="blocos">
+                <div class="bloco bloco-qr">
+                    <p class="rotulo rotulo-qr">Escaneie o QR Code</p>
+                    <div class="qr-moldura" role="img" aria-label="QR Code Pix para pagamento"><svg viewBox="0 0 49 49" class="segno"><path class="qrline" stroke="#1a2a44" d="M2 2.5h7m2 0h1m4 0h1m4 0h5m2 0h1m1 0h1m1 0h4m2 0h1m1 0h7m-45 1h1m5 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h3m1 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h3m1 0h5m2 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m8 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h2m3 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h1m4 0h2m-37 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h1m2 0h5m2 0h3m-44 1h2m2 0h2m2 0h1m2 0h1m1 0h5m4 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-44 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h3m3 0h1m1 0h1m1 0h3m3 0h6m1 0h2m-43 1h5m5 0h1m1 0h1m3 0h1m1 0h1m4 0h1m4 0h5m1 0h1m1 0h2m1 0h1m2 0h1m-42 1h3m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h6m2 0h2m1 0h1m5 0h1m2 0h2m-45 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h3m-45 1h2m1 0h1m2 0h4m3 0h1m2 0h1m4 0h1m1 0h5m1 0h1m1 0h1m2 0h7m-41 1h4m3 0h2m1 0h1m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m-43 1h2m1 0h5m1 0h2m2 0h1m1 0h1m2 0h2m2 0h3m1 0h1m7 0h2m2 0h2m1 0h3m-41 1h1m1 0h1m3 0h2m4 0h3m2 0h4m1 0h1m3 0h3m1 0h1m2 0h1m2 0h1m2 0h1m-43 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h2m1 0h1m-43 1h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h8m1 0h2m1 0h1m1 0h1m-45 1h2m1 0h8m1 0h1m2 0h4m1 0h5m1 0h2m2 0h1m5 0h6m-42 1h2m2 0h1m3 0h4m1 0h1m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h2m-42 1h1m1 0h1m1 0h1m1 0h2m2 0h1m3 0h5m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-43 1h1m1 0h3m3 0h1m1 0h3m3 0h3m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m-42 1h7m4 0h3m1 0h2m1 0h6m2 0h2m1 0h2m2 0h6m2 0h2m-43 1h1m2 0h1m1 0h5m4 0h1m1 0h5m1 0h2m1 0h5m4 0h1m5 0h3m-41 1h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h3m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m2 0h1m-42 1h1m1 0h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h8m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-43 1h2m3 0h2m2 0h1m3 0h2m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m5 0h2m2 0h1m-43 1h1m1 0h2m1 0h1m3 0h7m1 0h1m1 0h2m1 0h1m5 0h3m2 0h3m4 0h3m-43 1h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h3m1 0h2m4 0h2m2 0h2m2 0h1m1 0h3m1 0h1m1 0h2m-44 1h1m3 0h1m3 0h1m1 0h4m1 0h1m3 0h1m3 0h1m2 0h1m2 0h3m2 0h4m3 0h2m-40 1h1m1 0h3m2 0h1m2 0h1m1 0h2m7 0h1m8 0h1m3 0h2m1 0h1m-42 1h2m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m5 0h4m1 0h2m2 0h1m1 0h9m1 0h2m-40 1h1m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h1m1 0h2m5 0h1m6 0h1m1 0h1m-42 1h4m3 0h1m3 0h1m1 0h1m2 0h3m3 0h2m1 0h7m2 0h5m2 0h1m-43 1h1m2 0h2m1 0h3m1 0h4m2 0h2m1 0h7m1 0h6m1 0h7m2 0h2m-37 1h1m2 0h3m1 0h1m2 0h3m3 0h1m5 0h1m1 0h1m3 0h1m3 0h1m1 0h3m-45 1h7m5 0h1m3 0h5m1 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-43 1h1m5 0h1m2 0h5m4 0h1m1 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h2m1 0h3m2 0h2m1 0h5m1 0h1m2 0h3m1 0h1m2 0h6m-42 1h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m3 0h1m2 0h2m2 0h4m3 0h3m1 0h2m1 0h3m-45 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m4 0h2m4 0h5m1 0h1m1 0h1m-45 1h1m5 0h1m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h7m1 0h3m1 0h1m2 0h1m-43 1h7m1 0h1m2 0h1m4 0h4m1 0h1m2 0h4m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1"/></svg></div>
+                    <p class="qr-legenda">Aponte a câmera do app do seu banco</p>
+                </div>
+                <div class="bloco bloco-copiar">
+                    <p class="rotulo">Chave Pix · CPF</p>
+                    <p class="chave" id="pixKey">010.793.197-43</p>
+                    <p class="favorecida">Favorecida: <strong>Cássia Cristina da Silva</strong></p>
 
-            <p class="rotulo">Chave Pix · CPF</p>
-            <p class="chave" id="pixKey">010.793.197-43</p>
-            <p class="favorecida">Favorecida: <strong>Cássia Cristina da Silva</strong></p>
-
-            <button type="button" class="btn" id="btnCopiar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                <span id="btnTexto">Copiar Pix</span>
-            </button>
-            <p class="status" id="status" role="status" aria-live="polite"></p>
+                    <button type="button" class="btn" id="btnCopiar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span id="btnTexto">Copiar Pix</span>
+                    </button>
+                    <p class="status" id="status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
 
             <ol class="passos">
                 <li><span>Abra o app do seu banco e entre em <strong>Pix</strong>.</span></li>
